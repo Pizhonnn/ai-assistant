@@ -11,7 +11,9 @@ from app.schemas.ask import AgentResponse
 from app.services.billing import read_payment_history, read_subscription
 from app.services.knowledge import get_context
 
+
 memory_saver = InMemorySaver()
+
 
 BILLING_ID = "demo-billing-1"
 
@@ -35,7 +37,7 @@ def create_support_ticket(description: str, runtime: ToolRuntime):
 
     with SessionLocal.begin() as db:
         ticket_id = save_ticket(db, thread_id, description)
-
+    
     return {"ticket_id": ticket_id}
 
 
